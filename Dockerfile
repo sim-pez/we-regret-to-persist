@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -o /status ./cmd/status
 
-FROM alpine:3.21
+FROM alpine:3.24
 
 COPY --from=builder /status /status
 
